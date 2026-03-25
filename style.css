@@ -1,0 +1,80 @@
+/*
+Theme Name: Nuno Retro Portfolio
+Theme URI: https://example.com
+Author: Nuno Quinhoes
+Description: Tema WordPress retro em HTML/CSS/JS puro.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 8.0
+Text Domain: nuno-retro
+*/
+
+:root {
+  --retro-blue: #000080;
+  --retro-gray: #c0c0c0;
+  --retro-dark: #404040;
+  --taskbar-h: 40px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: "Times New Roman", Times, serif; background: #fff; color: #000; }
+
+.nq-root { min-height: 100vh; padding-bottom: var(--taskbar-h); }
+.nq-loading { position: fixed; inset: 0; display: grid; place-items: center; background: #fff; z-index: 3000; }
+.nq-logo { font-size: clamp(1.4rem, 8vw, 64px); font-style: italic; font-weight: 700; }
+.nq-logo-wrap { position: relative; white-space: nowrap; }
+.nq-logo-base { color: rgba(200, 60, 60, .25); }
+.nq-logo-fill { position: absolute; inset: 0 auto auto 0; overflow: hidden; width: 0; color: #f00; animation: nq-fill 2.2s forwards; }
+@keyframes nq-fill { from { width: 0; } to { width: 100%; } }
+
+.nq-window-wrap { position: fixed; left: 16px; top: 16px; width: min(95vw, 1200px); height: min(84vh, 760px); z-index: 2000; }
+.nq-window { background: var(--retro-gray); border: 2px solid; border-color: #fff #000 #000 #fff; padding: 4px; min-height: 100%; display: flex; flex-direction: column; }
+.nq-titlebar { background: var(--retro-blue); color: #fff; padding: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.nq-win-actions { display: flex; gap: 4px; }
+.nq-content-frame { border: 2px solid; border-color: #000 #fff #fff #000; background: #000; flex: 1; min-height: 0; display: flex; }
+.nq-sidebar { width: 280px; background: #fff; border-right: 2px solid var(--retro-gray); overflow: auto; padding: 20px; }
+.nq-brand { margin: 0 0 12px; color: #d90000; font-size: 36px; font-style: italic; }
+.nq-rule { height: 2px; background: #d90000; margin-bottom: 12px; }
+.nq-nav, .nq-nav ul { list-style: none; margin: 0; padding: 0; }
+.nq-nav > li { margin-bottom: 10px; }
+.nq-nav button { all: unset; cursor: pointer; width: 100%; display: block; font-size: 20px; color: #d90000; padding: 6px 0; }
+.nq-nav button:hover { text-decoration: underline; }
+.nq-sub { margin-left: 16px; border-left: 1px solid rgba(217,0,0,.3); padding-left: 10px; display: none; }
+.nq-sub.is-open { display: block; }
+.nq-sub button { font-size: 17px; }
+.nq-main { flex: 1; background: #fff; padding: 18px; overflow: auto; }
+.nq-header { text-align: center; margin-bottom: 18px; }
+.nq-header h1 { margin: 0 0 8px; text-transform: uppercase; font-size: clamp(24px, 3.2vw, 42px); }
+.nq-header .line { height: 2px; background: #000; margin-top: 2px; }
+.nq-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.nq-card { text-align: center; }
+.nq-card button { all: unset; cursor: pointer; display: block; width: 100%; }
+.nq-card img { width: 100%; height: 290px; object-fit: cover; display: block; }
+.nq-meta h3 { margin: 10px 0 4px; font-size: 24px; }
+.nq-meta p { margin: 0; font-size: 18px; font-style: italic; }
+.nq-section { max-width: 900px; margin: 0 auto; }
+.nq-box { border: 2px solid #000; background: #fff; padding: 20px; margin-bottom: 20px; }
+.nq-footer { margin-top: 36px; border-top: 1px solid #000; padding-top: 14px; text-align: center; font-size: 13px; font-family: "Courier New", Courier, monospace; }
+.nq-empty { text-align: center; margin-top: 50px; color: #555; font-style: italic; }
+
+.nq-btn { border: 2px solid; border-color: #fff #000 #000 #fff; background: var(--retro-gray); color: #000; cursor: pointer; min-height: 30px; min-width: 30px; font-weight: 700; }
+.nq-btn:active { border-color: #000 #fff #fff #000; }
+.nq-taskbar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--taskbar-h); background: var(--retro-gray); border-top: 2px solid var(--retro-dark); display: flex; align-items: center; padding: 2px 6px; z-index: 2500; }
+.nq-start { min-width: 84px; }
+.nq-task-center { display: flex; gap: 6px; margin-left: 6px; overflow: auto; }
+.nq-task-window { min-width: 180px; min-height: 32px; }
+.nq-task-window.is-active { background: var(--retro-blue); color: #fff; border-color: var(--retro-blue); }
+
+.nq-modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; padding: 10px; z-index: 2600; }
+.nq-modal.is-open { display: flex; }
+.nq-modal-window { width: min(940px, 95vw); max-height: 88vh; background: var(--retro-gray); border: 2px solid; border-color: #fff #000 #000 #fff; padding: 4px; display: flex; flex-direction: column; }
+.nq-modal-body { flex: 1; min-height: 0; background: #000; border: 2px solid; border-color: #000 #fff #fff #000; padding: 8px; display: grid; place-items: center; }
+.nq-modal-body img { max-width: 100%; max-height: 62vh; object-fit: contain; }
+.nq-modal-info { margin-top: 6px; background: #fff; border: 2px solid var(--retro-gray); padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+@media (max-width: 960px) {
+  .nq-window-wrap { left: 0; top: 0; width: 100vw; height: calc(100vh - var(--taskbar-h)); }
+  .nq-content-frame { flex-direction: column; }
+  .nq-sidebar { width: 100%; max-height: 42vh; }
+  .nq-grid { grid-template-columns: 1fr; }
+}
